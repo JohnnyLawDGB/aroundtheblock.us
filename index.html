@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <link rel="canonical" href="https://www.aroundtheblock.us/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Software, infrastructure, and careful public work for the DigiByte network | Around The Block LLC</title>
+<title>Around The Block builds DigiByte software, infrastructure, and free website security reviews | Around The Block LLC</title>
 <meta name="description" content="Around The Block is a software company in Tulsa, Oklahoma. We build DigiByte products, help keep network infrastructure running, publish free public research on theft tracing, and offer point-in-time website security reviews. If you publicly build or maintain a DigiByte project, that review is free.">
 <style>
   :root{
@@ -130,6 +130,18 @@
     .fgrid{grid-template-columns:1fr}
     .disclose{flex-direction:column}
   }
+
+  .hero h2{position:relative;margin:28px 0 0;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600}
+  .products > .wrap > h2,.infra > .wrap > h2{margin:0 0 18px;font-size:clamp(26px,3vw,34px);letter-spacing:-.02em;font-weight:600;line-height:1.15}
+  .card h3{margin:0 0 4px;font-size:24px;letter-spacing:-.015em;font-weight:600}
+  .infra h3{margin:0 0 14px;font-size:clamp(26px,3vw,34px);letter-spacing:-.02em;font-weight:600;line-height:1.15}
+  .faq{margin:0;padding:88px 0 96px;border-top:1px solid var(--line)}
+  .faq h2{margin:0 0 18px;font-size:clamp(26px,3vw,34px);letter-spacing:-.02em;font-weight:600;line-height:1.15}
+  .faq dl{margin:0;max-width:68ch}
+  .faq dt{font-weight:600;margin:22px 0 6px;color:var(--ink);font-size:17px}
+  .faq dt:first-of-type{margin-top:0}
+  .faq dd{margin:0;color:var(--muted);font-size:16px}
+
 </style>
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -144,7 +156,7 @@
 <meta name="twitter:image" content="https://www.aroundtheblock.us/og-image.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Around The Block LLC">
-<meta property="og:title" content="Software, infrastructure, and careful public work for the DigiByte network | Around The Block LLC">
+<meta property="og:title" content="Around The Block builds DigiByte software, infrastructure, and free website security reviews | Around The Block LLC">
 <meta property="og:description" content="Around The Block is a software company in Tulsa, Oklahoma. We build DigiByte products, help keep network infrastructure running, publish free public research on theft tracing, and offer point-in-time website security reviews. If you publicly build or maintain a DigiByte project, that review is free.">
 <meta property="og:url" content="https://www.aroundtheblock.us/">
 <script type="application/ld+json">
@@ -170,6 +182,43 @@
       "@type": "WebSite",
       "name": "Around The Block LLC",
       "url": "https://www.aroundtheblock.us/"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Around The Block?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Around The Block LLC is a software company in Tulsa, Oklahoma. It builds DigiByte products, helps keep network infrastructure running, publishes free public research on theft tracing, and offers point-in-time website security reviews."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the website security review free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, if you publicly build or maintain a DigiByte project. Other projects are follow-up only. It is not monitoring, not a certification, and not a guarantee that the site is secure."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is HoldFast Wallet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A self-custody Android wallet for DGB and DigiDollar, published by Around The Block LLC. Keys stay on the phone. It is independent and is not an official DigiByte app."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is DigiScope?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A block explorer, on-chain analytics platform, and education site for the DigiByte network, at digiscope.me."
+          }
+        }
+      ]
     }
   ]
 }
@@ -198,8 +247,9 @@
     <div class="grid-bg" aria-hidden="true"></div>
     <div class="wrap">
       <p class="eyebrow">Software company &middot; Tulsa, Oklahoma</p>
-      <h1>Software, infrastructure, and careful public work for the <span>DigiByte</span> network</h1>
-      <p class="lede">Around The Block is a software company in Tulsa, Oklahoma. We build DigiByte products, help keep network infrastructure running, publish free public research on theft tracing, and offer point-in-time website security reviews. If you publicly build or maintain a DigiByte project, that review is free.</p>
+      <h1>Around The Block builds <span>DigiByte</span> software, infrastructure, and free website security reviews</h1>
+      <h2>What Around The Block is</h2>
+      <p class="lede">Around The Block is a software company in Tulsa, Oklahoma. We build DigiByte products, help keep network infrastructure running, publish free public research on theft tracing, and offer point-in-time website security reviews. If you publicly build or maintain a DigiByte project, that review is free. See <a href="capabilities">capabilities</a>, <a href="methodology">how DigiByte thefts are traced</a>, and a <a href="cases/dgbpool/">public case study</a>.</p>
       <div class="hero-actions">
         <a class="primary" href="site-review">Request a website security review</a>
         <a class="secondary" href="#products">See our products</a>
@@ -214,8 +264,8 @@
         <p><a href="https://www.linkedin.com/in/markmcniel" rel="me noopener">Mark McNiel on LinkedIn</a></p>
       </div>
       <div class="support">
-        <h2>He ships working software.</h2>
-        <p>Around The Block builds and runs software that people can actually use. The products and infrastructure already on this site are the evidence.</p>
+        <h2>Why this work exists</h2>
+        <p>Around The Block builds and runs software that people can actually use. The products and infrastructure already on this site are the evidence. Request a review from the <a href="site-review">website security review</a> page, or <a href="contact">contact us</a>.</p>
       </div>
     </div>
   </section>
@@ -223,11 +273,12 @@
   <section class="products" id="products">
     <div class="wrap">
       <p class="label">Products</p>
+      <h2>How the products and reviews work</h2>
       <div class="cards">
 
         <article class="card">
           <img class="mark" src="assets/holdfast-mark.png" width="96" height="96" alt="HoldFast Wallet mark">
-          <h2>HoldFast Wallet</h2>
+          <h3>HoldFast Wallet</h3>
           <p class="tag">Android &middot; Non-custodial &middot; Open source</p>
           <p class="desc">A self-custody mobile wallet for DGB and DigiDollar on Android. Your keys are generated and stored on your phone, and sync runs on BIP157/158 compact block filters, so your addresses never leave your device. Formerly ATB Wallet. HoldFast is listed on Google Play and available on Apple TestFlight.</p>
           <p class="disc"><em>Independent wallet by Around The Block LLC. Not an official DigiByte app.</em></p>
@@ -239,7 +290,7 @@
 
         <article class="card">
           <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/><path d="M7.5 12l2-2.5 2 1.5 2-3"/></svg></div>
-          <h2>DigiScope</h2>
+          <h3>DigiScope</h3>
           <p class="tag">Explorer &middot; Analytics &middot; Education</p>
           <p class="desc">A block explorer, on-chain analytics platform and education site for the DigiByte network. It includes exchange and network analytics. Trace addresses and transactions, browse DigiAssets, and learn how the chain works. Free to read, with no account required.</p>
           <p class="disc">DigiScope is a hosted service, and DigiScope tip balances are held in a DigiScope-managed wallet, as described in our <a href="bot-terms">Terms</a>.</p>
@@ -250,7 +301,7 @@
 
         <article class="card">
           <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
-          <h2>Website security review</h2>
+          <h3>Website security review</h3>
           <p class="tag">Independent &middot; Point-in-time &middot; Free for DigiByte builders</p>
           <p class="desc">An independent, point-in-time look at a public website, with human-reviewed findings and suggested fixes. Free for people who publicly build or maintain a DigiByte project. Other projects are follow-up only. It is not monitoring, not a certification, and not a guarantee that the site is secure.</p>
           <div class="links">
@@ -265,7 +316,7 @@
   <section class="infra" id="infrastructure">
     <div class="wrap">
       <p class="label">Infrastructure</p>
-      <h2>DigiByte network infrastructure</h2>
+      <h3>DigiByte network infrastructure</h3>
       <p class="intro">Publicly active in the DigiByte community since 2021. Alongside the products, this work helps keep the network running.</p>
       <ul class="facts">
         <li>Runs a seeder node for the DigiByte network.</li>
@@ -274,9 +325,23 @@
         <li>Independently built, verified and signed the DigiByte Core 8.22 release.</li>
         <li>Tested the 9.26 release and contributed bug reports and fixes that shipped in the final version.</li>
         <li>Named operator of DigiDollar oracle 8 in DigiByte Core.</li>
-        <li>We publish free public research on DigiByte theft tracing, including a public case study.</li>
+        <li>We publish free public research on DigiByte theft tracing, including a <a href="cases/dgbpool/">public case study</a>. The method is on the <a href="methodology">methodology</a> page.</li>
       </ul>
     </div>
+  </section>
+
+  <section class="faq" aria-label="Frequently asked questions">
+  <h2>Frequently asked questions</h2>
+  <dl>
+  <dt>What is Around The Block?</dt>
+  <dd>Around The Block LLC is a software company in Tulsa, Oklahoma. It builds DigiByte products, helps keep network infrastructure running, publishes free public research on theft tracing, and offers point-in-time website security reviews.</dd>
+  <dt>Is the website security review free?</dt>
+  <dd>Yes, if you publicly build or maintain a DigiByte project. Other projects are follow-up only. It is not monitoring, not a certification, and not a guarantee that the site is secure.</dd>
+  <dt>What is HoldFast Wallet?</dt>
+  <dd>A self-custody Android wallet for DGB and DigiDollar, published by Around The Block LLC. Keys stay on the phone. It is independent and is not an official DigiByte app.</dd>
+  <dt>What is DigiScope?</dt>
+  <dd>A block explorer, on-chain analytics platform, and education site for the DigiByte network, at digiscope.me.</dd>
+  </dl>
   </section>
 </main>
 
