@@ -86,18 +86,18 @@ hr{border:0;border-top:1px solid #e5e5e5;margin:2.5rem 0}em{color:#555}li{margin
 <li>DigiByte Core contributor (JohnnyLawDGB on GitHub): 16 pull requests, 10 merged, including fixes for an oracle consensus deadlock and a Dandelion++ deadlock. <a href="https://github.com/DigiByte-Core/digibyte/pulls?q=author%3AJohnnyLawDGB">My pull requests</a></li>
 <li>DigiDollar oracle operator: oracle 8 of 35 in the mainnet oracle roster hard-coded in DigiByte Core, from v9.26.2 on, live and signing. <a href="https://github.com/DigiByte-Core/digibyte/blob/v9.26.7/src/kernel/chainparams.cpp#L372">Source</a></li>
 <li>DNS seed operator: seed.aroundtheblock.app has been one of DigiByte Core's hard-coded mainnet DNS seeds since 8.22.0, added in <a href="https://github.com/DigiByte-Core/digibyte/pull/131">pull request #131</a>. <a href="https://github.com/DigiByte-Core/digibyte/blob/v9.26.7/src/kernel/chainparams.cpp#L246">Source</a></li>
-<li>Published a signed Guix build attestation for DigiByte Core 8.22.0-rc1. <a href="https://github.com/DigiByte-Core/guix.sigs/tree/main/8.22-rc1/MarkMcNiel">Attestation</a></li>
+<li>Built DigiByte Core 8.22.0-rc1 and submitted a signed build attestation. <a href="https://github.com/DigiByte-Core/guix.sigs/tree/main/8.22-rc1/MarkMcNiel">Attestation</a></li>
 </ul>
 <p>Every published figure is labeled, and facts are kept apart from observations. The labels, confidence levels, and rules for what is never claimed are in the sections below.</p>
 <h2>How a trace is done</h2>
 <h3>1. The hop-by-hop approach</h3>
-<p>A trace starts from something confirmed: a transaction the victim made or the transaction that took their funds. From there I follow the money forward.</p>
+<p>A trace starts from something confirmed: a transaction the victim made or the transaction that took their DGB. From there I follow those units forward.</p>
 <ol>
 <li><strong>Start from an anchor.</strong> The first hop must be a transaction that is confirmed on-chain and that the victim or other evidence ties to the case.</li>
-<li><strong>Follow every output.</strong> When funds split, I follow each branch. When they merge with other money, I keep following them instead of stopping.</li>
-<li><strong>Share the taint fairly when funds mix.</strong> When stolen funds are combined with other funds in one transaction, I use proportional tracing by default. Each output is treated as carrying its proportional share of the stolen amount. I also check the result with a second, first-in-first-out convention. Any figure that depends on how mixed funds are divided names the convention it used.</li>
+<li><strong>Follow every output.</strong> When units split, I follow each branch. When they merge with other units, I keep following them instead of stopping.</li>
+<li><strong>Share the taint fairly when units mix.</strong> When stolen DGB is combined with other units in one transaction, I use proportional tracing by default. Each output is treated as carrying its proportional share of the stolen amount. I also check the result with a second, first-in-first-out convention. Any figure that depends on how mixed units are divided names the convention it used.</li>
 <li><strong>Record each hop.</strong> Every hop gets its block height and time, the amount, and a plain label for what happened there, such as a split, a consolidation, a holding wallet, or an exchange.</li>
-<li><strong>Stop where the funds stop.</strong> A branch ends when it reaches an exchange, or when the funds are sitting unspent. Unspent funds are listed with their current balance so the total is accounted for, not just the part that reached an exchange.</li>
+<li><strong>Stop where the units stop.</strong> A branch ends when it reaches an exchange, or when the units are sitting unspent. Unspent units are listed with their current balance so the total is accounted for, not just the part that reached an exchange.</li>
 <li><strong>Check for mixing first.</strong> Before I treat two addresses as having the same owner, I check whether the transaction looks like a CoinJoin, a mixer, or an exchange batching deposits. Those patterns break the usual ownership signals.</li>
 <li><strong>Keep exchanges out of suspect clusters.</strong> When I group addresses that appear to share an owner, I never merge through an exchange wallet. A cluster that would include an exchange is marked contaminated and set aside.</li>
 <li><strong>Label exchanges carefully.</strong> An address is labeled as an exchange deposit address only after repeated, consistent forwarding into a wallet already verified as belonging to that exchange. Every exchange label carries its basis, because the exchange will ask how it was identified.</li>
@@ -131,7 +131,7 @@ hr{border:0;border-top:1px solid #e5e5e5;margin:2.5rem 0}em{color:#555}li{margin
 </tr>
 <tr>
 <td><strong>Contaminated</strong></td>
-<td>Mixed with funds that are not part of the case, such as an exchange's own liquidity</td>
+<td>Mixed with units that are not part of the case, such as an exchange's own liquidity</td>
 <td>Never presented as a loss or a theft figure</td>
 </tr>
 </tbody>
@@ -176,7 +176,7 @@ hr{border:0;border-top:1px solid #e5e5e5;margin:2.5rem 0}em{color:#555}li{margin
 <ul>
 <li><strong>Intent.</strong> The chain shows what moved, not what anyone meant. I do not say why anyone did anything.</li>
 <li><strong>Identity without an anchored link.</strong> I do not say two sites or wallets have the same operator unless there is concrete shared evidence, such as the same key signing for both.</li>
-<li><strong>Recovery.</strong> I never promise or imply that funds will come back. Most stolen crypto is not recovered. In one wallet theft I traced in 2025, the funds were not recovered. The value of that work was a clear, checkable trace and fixes that made my tracing more accurate.</li>
+<li><strong>Recovery.</strong> I never promise or imply that DGB will come back. Most stolen crypto is not recovered. In one wallet theft I traced in 2025, the DGB was not recovered. The value of that work was a clear, checkable trace and fixes that made my tracing more accurate.</li>
 <li><strong>Exchange action.</strong> An exchange decides for itself what to do. A report from someone who is not the account holder usually is not enough for a lasting hold. That generally needs an official case.</li>
 <li><strong>Anything I cannot show.</strong> A dead download link proves nothing about malware. An un-itemized figure is not a theft figure.</li>
 </ul>
@@ -186,7 +186,7 @@ hr{border:0;border-top:1px solid #e5e5e5;margin:2.5rem 0}em{color:#555}li{margin
 <li>Every claim is specific and could be proven wrong.</li>
 <li>Every claim is tied to evidence someone else can check.</li>
 <li>Other explanations have been considered and written down, including innocent ones.</li>
-<li>Every figure is labeled, and any figure that depends on mixed funds names its tracing convention.</li>
+<li>Every figure is labeled, and any figure that depends on mixed units names its tracing convention.</li>
 <li>Links, domains, and claimed downloads have been checked live, not assumed.</li>
 <li>Limitations are stated: what the evidence does not show.</li>
 <li>A person reviews it. Automated tools, including AI assistants, can suggest evidence, but they cannot publish anything on their own.</li>
@@ -204,9 +204,9 @@ hr{border:0;border-top:1px solid #e5e5e5;margin:2.5rem 0}em{color:#555}li{margin
 <h3>9. Warning: recovery scams</h3>
 <p>People who lose crypto are often targeted a second time by "recovery" scammers.</p>
 <ul>
-<li>No legitimate service asks for an upfront fee to recover stolen funds.</li>
+<li>No legitimate service asks for an upfront fee to recover stolen DGB.</li>
 <li>Treat anyone who contacts you first promising recovery, including people who claim to be a "blockchain recovery expert," a lawyer, an exchange employee, or a government agent, as a scammer until proven otherwise.</li>
-<li>Real law enforcement and real exchanges do not ask for payment to return stolen funds.</li>
+<li>Real law enforcement and real exchanges do not ask for payment to return stolen DGB.</li>
 <li>Never pay a fee "to unlock" or "to release" funds. That is the scam continuing.</li>
 <li>Never share your seed phrase or give anyone remote access to your device.</li>
 </ul>
@@ -215,7 +215,7 @@ hr{border:0;border-top:1px solid #e5e5e5;margin:2.5rem 0}em{color:#555}li{margin
 <ol>
 <li><strong>Preserve your evidence now.</strong> Save your transaction IDs, dates, and amounts, and take screenshots of the site, your account page, any failed withdrawal messages, and all messages with the other party.</li>
 <li><strong>Report to the FBI's Internet Crime Complaint Center (IC3)</strong> at <a href="https://www.ic3.gov">ic3.gov</a> if you are in the United States. Outside the US, use your country's national fraud reporting service, for example Action Fraud in the UK.</li>
-<li><strong>File a report with your local police</strong> and ask for a report or case number. Exchanges generally need an official case before they can hold funds for any length of time.</li>
+<li><strong>File a report with your local police</strong> and ask for a report or case number. Exchanges generally need an official case before they can hold DGB for any length of time.</li>
 <li><strong>Contact the exchange only through its official channels.</strong> Go to the exchange's own website by typing the address yourself, and use its official support or fraud reporting page. Never use a support contact that reaches out to you first by direct message, email, or phone. If you have a police or IC3 case number, include it.</li>
 <li><strong>If a bank transfer or card payment was involved at any point,</strong> tell your bank right away.</li>
 <li><strong>Report the site or addresses publicly</strong> on Chainabuse (chainabuse.com) so others are warned.</li>
