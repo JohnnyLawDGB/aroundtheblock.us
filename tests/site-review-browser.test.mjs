@@ -205,7 +205,7 @@ test("site review page layout, validation, and mailto behavior", { timeout: 1200
     })()`);
 
     assert.equal(audit.h1, 1);
-    assert.equal(audit.title, "Website security reviews | Around The Block LLC");
+    assert.equal(audit.title, "A point-in-time website security review, free for DigiByte builders | Around The Block LLC");
     assert.deepEqual(audit.unlabeled, []);
     assert.equal(audit.password, 0);
     assert.equal(audit.destination, "contact@aroundtheblock.us");
