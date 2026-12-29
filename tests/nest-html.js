@@ -5,6 +5,7 @@ function toNested(html) {
     ['href="./#products"', 'href="../#products"'],
     ['href="./"', 'href="../"'],
     ['href="site-review"', 'href="../site-review"'],
+    ['href="about"', 'href="../about"'],
     ['href="capabilities"', 'href="../capabilities"'],
     ['href="methodology"', 'href="../methodology"'],
     ['href="cases/', 'href="../cases/'],
